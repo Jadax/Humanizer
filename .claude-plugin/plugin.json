@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "humanizer",
+  "description": "Rewrite AI-sounding text so it reads naturally without changing what it says.",
+  "version": "2.12.0",
+  "author": {
+    "name": "Jadax Humanizer",
+    "url": "https://github.com/Jadax"
+  },
+  "homepage": "https://github.com/Jadax/Humanizer",
+  "repository": "https://github.com/Jadax/Humanizer",
+  "license": "MIT",
+  "keywords": ["writing", "editing", "ai-detection", "humanize", "prose", "style"],
+  "skills": ["./"]
+}

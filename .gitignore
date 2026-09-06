@@ -1,0 +1,5 @@
+.playwright-mcp/
+screenshot*.png
+__pycache__/
+*.pyc
+.DS_Store

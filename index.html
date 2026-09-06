@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Humanizer - Make AI text read human</title>
+  <meta name="description" content="Paste AI-sounding text or a CSV file and rewrite it so it reads like a person wrote it. Free, in-browser, based on 35 documented AI-writing patterns." />
+  <meta name="theme-color" content="#1a1f2c" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9997;&#65039;</text></svg>" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <span class="logo">&#9997;</span>
+        <div>
+          <h1>Humanizer</h1>
+          <p class="tagline">Rewrite AI-sounding text so it reads like a person wrote it.</p>
+        </div>
+      </div>
+      <nav>
+        <a href="https://github.com/Jadax/Humanizer" target="_blank" rel="noopener">GitHub</a>
+        <a href="#patterns">The 35 patterns</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section class="hero">
+      <p>
+        Paste text below (or upload a CSV) and Humanizer will find the AI tells and rewrite
+        them in plain, natural prose. It <strong>does not invent facts</strong> — names, numbers,
+        and claims stay exactly as you wrote them. Everything runs in your browser; nothing is sent anywhere.
+      </p>
+    </section>
+
+    <section class="panel">
+      <div class="tabs" id="modeTabs">
+        <button class="tab active" data-mode="text">Text</button>
+        <button class="tab" data-mode="csv">CSV / spreadsheet</button>
+      </div>
+
+      <div class="controls">
+        <label class="filebtn">
+          &#128194; Upload a file
+          <input type="file" id="fileInput" accept=".txt,.md,.csv,.tsv,.html" hidden />
+        </label>
+        <button class="ghost" id="sampleBtn">Try a sample</button>
+        <button class="ghost" id="clearBtn">Clear</button>
+        <span class="check hidden" id="csvOptions" title="Each CSV cell is rewritten with the same rules">&#128196; Each CSV cell is processed separately</span>
+      </div>
+
+      <div class="editors">
+        <div class="editor">
+          <div class="editor-head"><span>AI-sounding input</span></div>
+          <textarea id="inputText" spellcheck="false" placeholder="Paste your text here. Example: 'In today's rapidly evolving landscape, this platform stands as a testament to innovation...'"></textarea>
+        </div>
+        <div class="editor">
+          <div class="editor-head"><span>Humanized output</span></div>
+          <textarea id="outputText" readonly spellcheck="false" placeholder="The rewritten text appears here."></textarea>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="primary" id="humanizeBtn">
+          <span class="btn-ico">&#9889;</span> Humanize it
+          <span class="kbd">Ctrl/&#8984;+Enter</span>
+        </button>
+        <button class="secondary" id="copyBtn2">&#128203; Copy result</button>
+        <button class="secondary" id="downloadBtn" hidden>&#11015; Download CSV</button>
+        <span class="stats" id="stats"></span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">What was found &amp; fixed</div>
+      <p class="report-desc">
+        Green badges mark patterns the engine fixed automatically from the 35 documented
+        AI-writing tells. Amber badges mark patterns where the fix depends on meaning, so
+        they are flagged for a human pass.
+      </p>
+      <div id="report">
+        <div class="report-none">Paste some text and hit <strong>Humanize it</strong> to see the report.</div>
+      </div>
+    </section>
+
+    <section class="panel" id="patterns">
+      <div class="panel-title">The 35 AI-writing patterns</div>
+      <p class="report-desc">
+        From Wikipedia&rsquo;s <a href="https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing">Signs of AI writing</a>,
+        maintained by WikiProject AI Cleanup. The web app auto-fixes the mechanical ones and flags the
+        semantic ones for review.
+      </p>
+      <div class="pattern-grid" id="patternGrid"></div>
+    </section>
+
+    <footer class="footer">
+      <p>
+        Humanizer by Jadax &middot; the agent skill lives in
+        <a href="https://github.com/Jadax/Humanizer/blob/main/SKILL.md">SKILL.md</a> &middot; MIT licensed.
+      </p>
+      <p class="muted">
+        The web engine makes mechanical fixes only. For deep rewrites that match a writer&rsquo;s voice,
+        install the <a href="https://github.com/Jadax/Humanizer" target="_blank" rel="noopener">Humanizer skill</a>
+        in your AI agent.
+      </p>
+    </footer>
+
+  </main>
+
+  <script src="js/humanizer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
