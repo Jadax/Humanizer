@@ -140,6 +140,7 @@ body {
   margin-left: auto;
 }
 .check input { accent-color: var(--accent); }
+.err { color: #f26d6d; font-size: 13px; }
 
 /* ---- Editors ---- */
 .editors { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }

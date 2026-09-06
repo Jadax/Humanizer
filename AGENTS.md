@@ -15,7 +15,7 @@ Keep the skill portable. Do not write instructions that limit it to one or two a
 - `.claude-plugin/plugin.json` describes the Claude plugin and points its skill loader at the root `SKILL.md`.
 - `.claude-plugin/marketplace.json` lets users add this repo as a Claude marketplace.
 - `scripts/validate-package.py` checks package files and shared values.
-- `index.html`, `css/styles.css`, and `js/` make up the web app. `js/humanizer.js` implements the 35 patterns mechanically; keep phrase lists balanced with the skill's own word lists. `js/patternsync.js` fetches `SKILL.md` at load time so the app's pattern grid, word lists, and version always match the skill.
+- `index.html`, `css/styles.css`, and `js/` make up the web app. `js/humanizer.js` implements the 35 patterns mechanically; keep phrase lists balanced with the skill's own word lists. `js/patternsync.js` fetches `SKILL.md` at load time so the app's pattern grid, word lists, and version always match the skill. `js/zipreader.js` reads `.docx` and `.odt` uploads as text in the browser, with no external library.
 
 ## Rules for changes
 

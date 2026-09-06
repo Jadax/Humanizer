@@ -155,23 +155,62 @@
 
   // ---- File upload ------------------------------------------------------------
 
+  function readFileText(file) {
+    if (typeof HumanizerFile !== "undefined") {
+      if (/\.docx$/i.test(file.name)) return HumanizerFile.textFromDocx(file);
+      if (/\.odt$/i.test(file.name)) return HumanizerFile.textFromOdt(file);
+    }
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () { resolve(String(reader.result)); };
+      reader.onerror = function () { reject(reader.error || new Error("Could not read the file")); };
+      reader.readAsText(file);
+    });
+  }
+
+  function showFileError(message) {
+    var msg = $("fileMsg");
+    msg.textContent = message;
+    msg.classList.remove("hidden");
+    setTimeout(function () { msg.classList.add("hidden"); }, 6000);
+  }
+
   fileInput.addEventListener("change", function (e) {
     var file = e.target.files[0];
+    e.target.value = "";
     if (!file) return;
-    var reader = new FileReader();
-    reader.onload = function (ev) {
-      inputEl.value = String(ev.target.result);
-      setMode(/\.(csv|tsv)$/i.test(file.name) ? "csv" : "text");
-    };
-    reader.readAsText(file);
+    readFileText(file)
+      .then(function (text) {
+        inputEl.value = text;
+        setMode(/\.(csv|tsv)$/i.test(file.name) ? "csv" : "text");
+      })
+      .catch(function (err) {
+        showFileError("Could not read " + file.name + ": " + err.message);
+      });
   });
 
   // ---- Humanize -----------------------------------------------------------------
+
+  function looksBinary(s) {
+    if (s.indexOf("\u0000") !== -1 || s.indexOf("PK\u0003\u0004") !== -1) return true;
+    var bad = 0;
+    var limit = Math.min(s.length, 2000);
+    for (var i = 0; i < limit; i++) {
+      var c = s.charCodeAt(i);
+      if (c === 0xfffd) bad++;
+      else if (c < 9 || (c > 13 && c < 32)) bad++;
+    }
+    return bad > limit * 0.1;
+  }
 
   function runHumanize() {
     var raw = inputEl.value;
     if (!raw.trim()) {
       flash(runBtn, "Paste something first");
+      return;
+    }
+    if (looksBinary(raw)) {
+      flash(runBtn, "This is a binary file, not text");
       return;
     }
 

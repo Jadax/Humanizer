@@ -13,7 +13,7 @@ Try it live: **[https://jadax.github.io/Humanizer/](https://jadax.github.io/Huma
 
 The web app applies the 35 AI-writing patterns mechanically:
 
-1. Paste AI-sounding text (or upload a `.txt`, `.md`, or `.csv` file).
+1. Paste AI-sounding text (or upload a `.txt`, `.md`, `.html`, `.docx`, `.odt`, `.csv`, or `.tsv` file). Word and OpenDocument files are read in the browser, so their text is extracted on your machine.
 2. Click **Humanize it** (or press `Ctrl/⌘ + Enter`).
 3. Read the "what was found & fixed" report and copy the result.
 
@@ -183,7 +183,7 @@ Humanizer follows the sample's rhythm, word choice, punctuation, and deliberate 
 <details>
 <summary>Show release notes</summary>
 
-- **2.12.0** - Added a browser web app (`index.html`) with text and CSV input, an auto-fix engine for the mechanical patterns, a pattern report, and GitHub Pages deployment. The app's pattern grid now auto-syncs from `SKILL.md`, reading the skill version and each pattern's "Words to watch" list at load time. The 35 patterns and the skill prompt are unchanged.
+- **2.12.0** - Added a browser web app (`index.html`) with text and CSV input, an auto-fix engine for the mechanical patterns, a pattern report, and GitHub Pages deployment. The app's pattern grid now auto-syncs from `SKILL.md`, reading the skill version and each pattern's "Words to watch" list at load time. Uploads accept Word (`.docx`) and OpenDocument (`.odt`) files, which are unzipped and read as text in the browser. The 35 patterns and the skill prompt are unchanged.
 - **2.11.2** - Removed the plugin symlink and separate Claude Desktop package. Current Claude Code loads the root `SKILL.md` directly, so GitHub's source ZIP now works in Claude Desktop. No change to the 35 patterns.
 - **2.11.1** - Added a Claude Desktop-ready release package with one regular `humanizer/SKILL.md` file. GitHub's source archive still keeps the plugin symlink (fixes #224). No change to the 35 patterns.
 - **2.11.0** - Rewrote all repo guidance, descriptions, checks, and skill instructions in Plain Language. Kept all 35 patterns and their behavior.
