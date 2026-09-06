@@ -16,7 +16,7 @@
       <div class="brand">
         <span class="logo">&#9997;</span>
         <div>
-          <h1>Humanizer</h1>
+          <h1>Humanizer <span class="vchip" id="versionBadge"></span></h1>
           <p class="tagline">Rewrite AI-sounding text so it reads like a person wrote it.</p>
         </div>
       </div>
@@ -32,8 +32,8 @@
     <section class="hero">
       <p>
         Paste text below (or upload a CSV) and Humanizer will find the AI tells and rewrite
-        them in plain, natural prose. It <strong>does not invent facts</strong> — names, numbers,
-        and claims stay exactly as you wrote them. Everything runs in your browser; nothing is sent anywhere.
+        them in plain, natural prose. It <strong>does not invent facts</strong>. Names, numbers,
+        and claims stay exactly as you wrote them. Everything runs in your browser, and nothing is sent anywhere.
       </p>
     </section>
 
@@ -88,12 +88,13 @@
     </section>
 
     <section class="panel" id="patterns">
-      <div class="panel-title">The 35 AI-writing patterns</div>
+      <div class="panel-title">The <span id="patternCount">35</span> AI-writing patterns</div>
       <p class="report-desc">
         From Wikipedia&rsquo;s <a href="https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing">Signs of AI writing</a>,
         maintained by WikiProject AI Cleanup. The web app auto-fixes the mechanical ones and flags the
         semantic ones for review.
       </p>
+      <p class="muted" id="syncNote"></p>
       <div class="pattern-grid" id="patternGrid"></div>
     </section>
 
@@ -112,6 +113,7 @@
   </main>
 
   <script src="js/humanizer.js"></script>
+  <script src="js/patternsync.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

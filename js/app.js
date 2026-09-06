@@ -259,17 +259,51 @@
 
   function buildGrid() {
     var grid = $("patternGrid");
-    grid.innerHTML = Humanizer.catalog.map(function (p) {
-      var cls = p.mechanical ? "mech" : "flag";
-      var label = p.mechanical ? "auto-fixed" : "for review";
-      return (
-        '<div class="pattern-card">' +
-        '<strong>#' + p.id + " \u00b7 " + escapeHtml(p.name) + "</strong>" +
-        '<span class="ex">' + escapeHtml(p.before) + " \u2192 " + escapeHtml(p.after) + "</span>" +
-        '<span class="' + cls + '">' + label + "</span>" +
-        "</div>"
-      );
-    }).join("");
+    var cat = Humanizer.catalog;
+    var sync = (typeof HumanizerSync !== "undefined" && HumanizerSync.get()) || null;
+    var syncNote = $("syncNote");
+
+    if (sync && sync.patterns.length) {
+      grid.innerHTML = sync.patterns.map(function (p) {
+        var c = null;
+        for (var i = 0; i < cat.length; i++) {
+          if (cat[i].id === p.id) { c = cat[i]; break; }
+        }
+        var cls = c && c.mechanical ? "mech" : "flag";
+        var label = c && c.mechanical ? "auto-fixed" : "for review";
+        var ex = p.watch
+          ? "Words to watch: " + p.watch
+          : (c ? c.before + " \u2192 " + c.after : "");
+        return (
+          '<div class="pattern-card">' +
+          "<strong>#" + p.id + " \u00b7 " + escapeHtml(p.title) + "</strong>" +
+          '<span class="ex">' + escapeHtml(ex) + "</span>" +
+          '<span class="' + cls + '">' + label + "</span>" +
+          "</div>"
+        );
+      }).join("");
+      $("patternCount").textContent = String(sync.patterns.length);
+      if (syncNote) {
+        syncNote.textContent =
+          "Patterns and words to watch auto-synced from SKILL.md v" + sync.version + ".";
+      }
+    } else {
+      grid.innerHTML = cat.map(function (p) {
+        var cls = p.mechanical ? "mech" : "flag";
+        var label = p.mechanical ? "auto-fixed" : "for review";
+        return (
+          '<div class="pattern-card">' +
+          "<strong>#" + p.id + " \u00b7 " + escapeHtml(p.name) + "</strong>" +
+          '<span class="ex">' + escapeHtml(p.before) + " \u2192 " + escapeHtml(p.after) + "</span>" +
+          '<span class="' + cls + '">' + label + "</span>" +
+          "</div>"
+        );
+      }).join("");
+      $("patternCount").textContent = String(cat.length);
+      if (syncNote) {
+        syncNote.textContent = "Built-in catalog shown because SKILL.md could not be loaded here.";
+      }
+    }
   }
 
   // ---- Keyboard ----------------------------------------------------------------------
@@ -281,5 +315,21 @@
     }
   });
 
+  function showVersion() {
+    var badge = $("versionBadge");
+    if (!badge) return;
+    var sync = (typeof HumanizerSync !== "undefined" && HumanizerSync.get()) || null;
+    badge.textContent = sync && sync.version ? "v" + sync.version : "";
+  }
+
   buildGrid();
+  showVersion();
+  if (typeof HumanizerSync !== "undefined") {
+    HumanizerSync.load(function (s) {
+      if (s) {
+        buildGrid();
+        showVersion();
+      }
+    });
+  }
 })();

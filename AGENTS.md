@@ -15,11 +15,12 @@ Keep the skill portable. Do not write instructions that limit it to one or two a
 - `.claude-plugin/plugin.json` describes the Claude plugin and points its skill loader at the root `SKILL.md`.
 - `.claude-plugin/marketplace.json` lets users add this repo as a Claude marketplace.
 - `scripts/validate-package.py` checks package files and shared values.
-- `index.html`, `css/styles.css`, and `js/` make up the web app. `js/humanizer.js` implements the 35 patterns mechanically; keep phrase lists balanced with the skill's own word lists.
+- `index.html`, `css/styles.css`, and `js/` make up the web app. `js/humanizer.js` implements the 35 patterns mechanically; keep phrase lists balanced with the skill's own word lists. `js/patternsync.js` fetches `SKILL.md` at load time so the app's pattern grid, word lists, and version always match the skill.
 
 ## Rules for changes
 
 Keep `SKILL.md` and `README.md` in sync.
+The web app auto-syncs from `SKILL.md`: pattern `### N.` headings and `**Words to watch:**` lines feed the app's grid directly, so no manual copy is needed when rule text changes.
 
 - **Patterns:** The skill has 35 numbered patterns. If you add, remove, or renumber a pattern, update the README table, heading, validator, and every pattern reference.
 - **Version:** Keep the same version in `SKILL.md` under `metadata.version`, the first README version entry, and `.claude-plugin/plugin.json`. Do not add a top-level `version` field to the skill.

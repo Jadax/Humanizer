@@ -4,8 +4,8 @@
 
 Humanizer rewrites AI-sounding text so it reads like a person wrote it, without changing what it says. It ships two ways:
 
-- **A web app** — paste text or a CSV, press a button, copy the result. Free, private, runs in your browser.
-- **An agent skill** — a Markdown prompt (`SKILL.md`) that works with any agent that supports skills (Claude Code, OpenCode, Codex, and more).
+- **A web app**. Paste text or a CSV, press a button, copy the result. Free, private, runs in your browser.
+- **An agent skill**. A Markdown prompt (`SKILL.md`) that works with any agent that supports skills (Claude Code, OpenCode, Codex, and more).
 
 ## Web app
 
@@ -17,9 +17,11 @@ The web app applies the 35 AI-writing patterns mechanically:
 2. Click **Humanize it** (or press `Ctrl/⌘ + Enter`).
 3. Read the "what was found & fixed" report and copy the result.
 
-It **does not invent facts** — names, numbers, dates, and claims stay exactly as you wrote them. Nothing is sent over the network; all processing happens locally in your browser.
+It **does not invent facts**. Names, numbers, dates, and claims stay exactly as you wrote them. Nothing is sent over the network; all processing happens locally in your browser.
 
-The engine auto-fixes the mechanical patterns (dashes, emojis, filler, sales words, overused AI words, chatbot text) and flags the semantic ones (vague sources, repeated openings, forced trios) for a human pass. It can't always match a unique writing voice — for that, use the skill inside your agent with a writing sample.
+The engine auto-fixes the mechanical patterns (dashes, emojis, filler, sales words, overused AI words, chatbot text) and flags the semantic ones (vague sources, repeated openings, forced trios) for a human pass. It can't always match a unique writing voice. For that, use the skill inside your agent with a writing sample.
+
+The pattern grid in the app auto-syncs from `SKILL.md`. It reads the skill version and each pattern's "Words to watch" list, so rule changes in the skill show up in the app with no extra build step.
 
 ### Local development
 
@@ -181,7 +183,7 @@ Humanizer follows the sample's rhythm, word choice, punctuation, and deliberate 
 <details>
 <summary>Show release notes</summary>
 
-- **2.12.0** - Added a browser web app (`index.html`) with text and CSV input, an auto-fix engine for the mechanical patterns, a pattern report, and GitHub Pages deployment. The 35 patterns and the skill prompt are unchanged.
+- **2.12.0** - Added a browser web app (`index.html`) with text and CSV input, an auto-fix engine for the mechanical patterns, a pattern report, and GitHub Pages deployment. The app's pattern grid now auto-syncs from `SKILL.md`, reading the skill version and each pattern's "Words to watch" list at load time. The 35 patterns and the skill prompt are unchanged.
 - **2.11.2** - Removed the plugin symlink and separate Claude Desktop package. Current Claude Code loads the root `SKILL.md` directly, so GitHub's source ZIP now works in Claude Desktop. No change to the 35 patterns.
 - **2.11.1** - Added a Claude Desktop-ready release package with one regular `humanizer/SKILL.md` file. GitHub's source archive still keeps the plugin symlink (fixes #224). No change to the 35 patterns.
 - **2.11.0** - Rewrote all repo guidance, descriptions, checks, and skill instructions in Plain Language. Kept all 35 patterns and their behavior.
