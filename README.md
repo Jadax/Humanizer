@@ -243,3 +243,15 @@ For a manual install, copy `SKILL.md` into the agent's skill folder.
 ### Web app
 
 Hosted at [https://jadax.github.io/Humanizer/](https://jadax.github.io/Humanizer/). For a local copy, download this repository (or the `index.html`, `css/`, and `js/` files) and open `index.html` in a browser.
+
+
+<!-- astraiva-footer -->
+---
+
+## More from Astraiva
+
+Humanizer is part of the [Astraiva](https://astraiva.app/) catalogue by Tushant Sharma.
+
+- Product page: https://astraiva.app/apps/humanizer.html
+- All apps, games and tools: https://astraiva.app/
+- Support the studio: https://ko-fi.com/jadax
